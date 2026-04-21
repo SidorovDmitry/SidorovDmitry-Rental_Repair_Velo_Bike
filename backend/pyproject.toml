@@ -1,0 +1,83 @@
+[tool.poetry]
+name = "rental-repair-velo-bike"
+version = "0.1.0"
+description = "API for bike rental and repair service"
+authors = ["Dmitri_Sidorov <kin19861@rambler.ru>"]
+license = "MIT"
+
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.13"
+pydantic = ">=2.12.5,<3.0.0"
+pydantic-settings = "^2.8.1"  # Добавлено для настроек
+fastapi = ">=0.135.1,<0.136.0"
+sqlalchemy = ">=2.0.47,<3.0.0"
+uvicorn = {extras = ["standard"], version = "^0.41.0"}
+python-dotenv = "^1.2.2"
+alembic = "^1.18.4"
+psycopg2-binary = "^2.9.11"
+python-jose = {extras = ["cryptography"], version = "^3.5.0"}
+python-multipart = "^0.0.20"  # Добавлено для форм
+yookassa = "^3.10.0"
+email-validator = "^2.3.0"
+passlib = {extras = ["bcrypt"], version = "^1.7.4"}
+bcrypt = "4.0.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.5"
+pytest-asyncio = "^0.25.3"
+httpx = "^0.28.1"
+black = "^25.1.0"
+ruff = "^0.11.5"
+mypy = "^1.15.0"
+
+[tool.poetry.scripts]
+dev = "scripts.dev:main"
+start = "uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+# Настройки инструментов
+[tool.black]
+line-length = 88
+target-version = ['py313']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+    \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "C4", "ARG", "SIM"]
+ignore = []
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --tb=short"
+
